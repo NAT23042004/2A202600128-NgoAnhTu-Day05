@@ -1,0 +1,383 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;flex-direction:column;height:640px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.header{background:#1a4a6e;color:white;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.header-left{display:flex;align-items:center;gap:9px}
+.logo-text{font-size:14px;font-weight:500;color:white}
+.badge-online{background:rgba(255,255,255,0.18);border-radius:12px;padding:3px 10px;font-size:11px;color:white}
+.reset-btn{background:rgba(255,255,255,0.15);border:none;color:white;border-radius:8px;padding:4px 10px;font-size:11px;cursor:pointer}
+.reset-btn:hover{background:rgba(255,255,255,0.25)}
+.chat-area{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;background:#f5f7fa}
+.msg-row{display:flex;align-items:flex-end;gap:7px}
+.msg-row.user{flex-direction:row-reverse}
+.avatar{width:28px;height:28px;border-radius:50%;background:#1a4a6e;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;color:white}
+.col{display:flex;flex-direction:column;max-width:75%;gap:5px}
+.col.user{align-items:flex-end}
+.bubble{padding:9px 13px;border-radius:16px;font-size:13px;line-height:1.5;color:var(--color-text-primary)}
+.bubble.bot{background:white;border:0.5px solid var(--color-border-tertiary);border-bottom-left-radius:4px}
+.bubble.user{background:#1a4a6e;color:white;border-bottom-right-radius:4px}
+.bubble.thinking{background:white;border:0.5px solid var(--color-border-tertiary);border-bottom-left-radius:4px;color:var(--color-text-tertiary)}
+.sugs{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.sug{background:#e8f0f8;border:0.5px solid #b8cfe0;border-radius:14px;padding:5px 11px;font-size:12px;color:#1a4a6e;cursor:pointer}
+.sug:hover{background:#d0e4f4}
+.flight-card{background:white;border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 12px;margin-top:4px;font-size:12px}
+.fc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fc-code{font-weight:500;font-size:13px;color:#1a4a6e}
+.fc-price{color:#c04000;font-weight:500}
+.fc-status{background:#e6f4ea;color:#2d6a31;border-radius:8px;padding:2px 7px;font-size:11px}
+.fallback-card{background:#fff8e6;border:0.5px solid #f0d080;border-radius:8px;padding:10px 12px;margin-top:4px;font-size:12px;color:#7a5500}
+.fallback-title{font-weight:500;margin-bottom:5px;font-size:13px;color:#7a5500}
+.fallback-btn{display:inline-flex;align-items:center;gap:5px;background:#1a4a6e;color:white;border:none;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;margin-top:6px}
+.fallback-btn:hover{background:#16406a}
+.fb-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+.fb-label{font-size:11px;color:var(--color-text-tertiary)}
+.fb-btn{border:0.5px solid var(--color-border-tertiary);background:transparent;border-radius:7px;padding:3px 9px;font-size:11px;cursor:pointer;color:var(--color-text-secondary)}
+.fb-btn:hover{background:var(--color-background-secondary)}
+.dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:#999;margin:0 1px;animation:bou 1.1s infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bou{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.input-area{padding:10px 12px;border-top:0.5px solid var(--color-border-tertiary);display:flex;align-items:flex-end;gap:7px;background:white;flex-shrink:0}
+.input-box{flex:1;resize:none;border:0.5px solid var(--color-border-secondary);border-radius:18px;padding:7px 13px;font-size:13px;font-family:var(--font-sans);outline:none;line-height:1.5;color:var(--color-text-primary);background:var(--color-background-secondary);min-height:34px;max-height:72px}
+.input-box:focus{border-color:#1a4a6e}
+.send-btn{width:34px;height:34px;border-radius:50%;background:#1a4a6e;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.footer{padding:5px 12px 8px;text-align:center;font-size:11px;color:var(--color-text-tertiary);background:white;flex-shrink:0}
+.footer a{color:#1a4a6e}
+</style>
+
+<div class="app">
+  <div class="header">
+    <div class="header-left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <span class="logo-text">Vietnam Airlines — NEO</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="badge-online">● Trực tuyến</span>
+      <button class="reset-btn" onclick="resetChat()">Bắt đầu lại</button>
+    </div>
+  </div>
+
+  <div class="chat-area" id="chat"></div>
+
+  <div class="input-area">
+    <textarea class="input-box" id="userInput" placeholder="Nhập câu hỏi của Quý khách tại đây" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" onclick="sendMsg()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9-21-9v7l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="footer">NEO có thể sai sót, hãy kiểm tra thông tin quan trọng. <a href="#">Điều khoản sử dụng</a></div>
+</div>
+
+<script>
+const WELCOME = {
+  text: 'Xin chào, chúc Quý khách một ngày tốt lành! Đây là NEO, trợ lý ảo của Vietnam Airlines. Quý khách muốn NEO hỗ trợ về vấn đề gì ạ?',
+  sugs: ['Lịch bay Hà Nội đi Phú Quốc', 'Đặt vé HAN → SGN', 'Hành lý ký gửi', 'Thay đổi hành trình', 'Check-in online']
+};
+
+const FLOWS = {
+  'Lịch bay Hà Nội đi Phú Quốc': [
+    {delay:700, fn: () => botMsg('Quý khách muốn tra cứu theo phương án nào ạ?', ['Tra cứu theo số hiệu chuyến bay', 'Tra cứu theo hành trình (HAN → PQC)'])}
+  ],
+  'Tra cứu theo hành trình (HAN → PQC)': [
+    {delay:800, fn: showFlights}
+  ],
+  'Tra cứu theo số hiệu chuyến bay': [
+    {delay:700, fn: () => botMsg('Quý khách vui lòng cung cấp số hiệu chuyến bay ạ (ví dụ: VN-183).', null)}
+  ],
+  'VN-183': [
+    {delay:800, fn: () => showSingleFlight('VN-183','06:00','08:00','1.250.000')}
+  ],
+  'VN-185': [
+    {delay:800, fn: () => showSingleFlight('VN-185','13:30','15:30','1.450.000')}
+  ],
+  'Đặt vé HAN → SGN': [
+    {delay:700, fn: () => botMsg('Quý khách muốn bay ngày nào ạ? Và hạng vé nào?', ['Phổ thông 10/04', 'Phổ thông linh hoạt 10/04', 'Thương gia 10/04'])}
+  ],
+  'Phổ thông 10/04': [
+    {delay:800, fn: () => botMsg('Vé hạng Phổ thông VN-201 ngày 10/04 (HAN 06:00 → SGN 08:10) — 990.000 ₫/người. Quý khách xác nhận đặt vé không ạ?', ['Xác nhận đặt vé', 'Xem chuyến khác', 'Hỏi vấn đề khác'])}
+  ],
+  'Phổ thông linh hoạt 10/04': [
+    {delay:800, fn: () => botMsg('Vé hạng Phổ thông linh hoạt VN-203 ngày 10/04 (HAN 09:00 → SGN 11:10) — 1.350.000 ₫/người. Quý khách xác nhận không ạ?', ['Xác nhận đặt vé', 'Xem chuyến khác', 'Hỏi vấn đề khác'])}
+  ],
+  'Thương gia 10/04': [
+    {delay:800, fn: () => botMsg('Vé hạng Thương gia VN-201 ngày 10/04 (HAN 06:00 → SGN 08:10) — 4.200.000 ₫/người. Quý khách xác nhận không ạ?', ['Xác nhận đặt vé', 'Xem chuyến khác', 'Hỏi vấn đề khác'])}
+  ],
+  'Xác nhận đặt vé': [
+    {delay:600, fn: () => botMsg('Đặt vé thành công! Mã đặt chỗ (PNR) của Quý khách là VNA-8821X. Thông tin xác nhận đã được gửi qua email. Quý khách cần hỗ trợ thêm gì không ạ?', ['Check-in online', 'Hành lý ký gửi', 'Hỏi vấn đề khác'])}
+  ],
+  'Xem chuyến khác': [
+    {delay:700, fn: showFlightsSGN}
+  ],
+  'Hành lý ký gửi': [
+    {delay:600, fn: () => botMsg('Tiêu chuẩn hành lý ký gửi miễn phí:\n• Phổ thông: 23 kg\n• Phổ thông linh hoạt: 23 kg\n• Thương gia: 32 kg\nQuý khách muốn mua thêm hành lý không ạ?', ['Mua thêm hành lý', 'Không, cảm ơn', 'Hỏi vấn đề khác'])}
+  ],
+  'Mua thêm hành lý': [
+    {delay:600, fn: () => botMsg('Quý khách vui lòng cung cấp mã đặt chỗ (PNR) để NEO tra cứu và thêm hành lý ạ.', ['Tôi không nhớ mã PNR', 'Hỏi vấn đề khác'])}
+  ],
+  'Thay đổi hành trình': [
+    {delay:700, fn: () => botMsg('Để hỗ trợ thay đổi hành trình, Quý khách vui lòng cung cấp mã đặt chỗ (PNR) hoặc số vé ạ.', ['Tôi có mã PNR', 'Tôi không nhớ mã PNR', 'Hỏi vấn đề khác'])}
+  ],
+  'Tôi có mã PNR': [
+    {delay:500, fn: () => botMsg('Quý khách vui lòng nhập mã PNR ạ (ví dụ: ABC123).', null)}
+  ],
+  'Tôi không nhớ mã PNR': [
+    {delay:700, fn: () => botMsg('Quý khách có thể tra mã PNR trong email xác nhận đặt vé hoặc ứng dụng Vietnam Airlines. Quý khách cần hỗ trợ thêm không ạ?', ['Hướng dẫn tìm mã PNR', 'Kết nối tư vấn viên', 'Hỏi vấn đề khác'])}
+  ],
+  'Hướng dẫn tìm mã PNR': [
+    {delay:600, fn: () => botMsg('Để tìm mã PNR:\n1. Kiểm tra email xác nhận từ Vietnam Airlines\n2. Mở ứng dụng Vietnam Airlines → "Chuyến bay của tôi"\n3. Đăng nhập tài khoản Bông Sen Vàng\nQuý khách cần hỗ trợ thêm không ạ?', ['Kết nối tư vấn viên', 'Hỏi vấn đề khác'])}
+  ],
+  'Check-in online': [
+    {delay:600, fn: () => botMsg('Check-in online có thể thực hiện từ 24 giờ đến 1 giờ trước giờ bay. Quý khách vui lòng cung cấp mã đặt chỗ (PNR) hoặc số vé để NEO hỗ trợ check-in ạ.', ['Tôi không nhớ mã PNR', 'Kết nối tư vấn viên', 'Hỏi vấn đề khác'])}
+  ],
+  'Kết nối tư vấn viên': [
+    {delay:500, fn: () => botMsg('Đang kết nối Quý khách với tư vấn viên... Thời gian chờ ước tính: 2 phút. Tư vấn viên sẽ tiếp tục hỗ trợ ngay trong cửa sổ này.', null)}
+  ],
+  'Hỏi vấn đề khác': [
+    {delay:400, fn: () => botMsg('Quý khách muốn NEO hỗ trợ thêm vấn đề gì ạ?', ['Lịch bay Hà Nội đi Phú Quốc', 'Đặt vé HAN → SGN', 'Hành lý ký gửi', 'Thay đổi hành trình', 'Check-in online', 'Kết nối tư vấn viên'])}
+  ],
+  'Không, cảm ơn': [
+    {delay:400, fn: () => botMsg('Dạ vâng! Quý khách cần hỗ trợ thêm điều gì không ạ?', ['Lịch bay Hà Nội đi Phú Quốc', 'Đặt vé HAN → SGN', 'Check-in online', 'Kết nối tư vấn viên'])}
+  ],
+};
+
+let busy = false;
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 72) + 'px';
+}
+
+function scrollBottom() {
+  const c = document.getElementById('chat');
+  c.scrollTop = c.scrollHeight;
+}
+
+function addRow(role) {
+  const chat = document.getElementById('chat');
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + role;
+  if (role === 'bot') {
+    const av = document.createElement('div');
+    av.className = 'avatar';
+    av.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+    row.appendChild(av);
+  }
+  const col = document.createElement('div');
+  col.className = 'col ' + role;
+  row.appendChild(col);
+  chat.appendChild(row);
+  return col;
+}
+
+function showTyping() {
+  const col = addRow('bot');
+  col.id = 'typing-col';
+  const bub = document.createElement('div');
+  bub.className = 'bubble thinking';
+  bub.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+  col.appendChild(bub);
+  scrollBottom();
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-col');
+  if (el) el.closest('.msg-row').remove();
+}
+
+function botMsg(text, sugs) {
+  removeTyping();
+  const col = addRow('bot');
+  const bub = document.createElement('div');
+  bub.className = 'bubble bot';
+  bub.style.whiteSpace = 'pre-wrap';
+  bub.textContent = text;
+  col.appendChild(bub);
+  if (sugs && sugs.length) {
+    const sg = document.createElement('div');
+    sg.className = 'sugs';
+    sugs.forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'sug';
+      b.textContent = s;
+      b.onclick = () => handleSug(s);
+      sg.appendChild(b);
+    });
+    col.appendChild(sg);
+  }
+  addFeedback(col);
+  scrollBottom();
+  busy = false;
+}
+
+function addFeedback(col) {
+  const fb = document.createElement('div');
+  fb.className = 'fb-row';
+  fb.innerHTML = '<span class="fb-label">Hữu ích?</span>' +
+    '<button class="fb-btn" onclick="fbPos(this)">Có</button>' +
+    '<button class="fb-btn" onclick="fbNeg(this)">Không</button>';
+  col.appendChild(fb);
+}
+
+function fbPos(btn) {
+  btn.closest('.fb-row').innerHTML = '<span style="font-size:11px;color:var(--color-text-success)">Đã ghi nhận, cảm ơn Quý khách!</span>';
+}
+
+function fbNeg(btn) {
+  const col = btn.closest('.col');
+  btn.closest('.fb-row').innerHTML = '<span style="font-size:11px;color:var(--color-text-tertiary)">NEO sẽ cải thiện. Cảm ơn Quý khách!</span>';
+  const fc = document.createElement('div');
+  fc.className = 'fallback-card';
+  fc.innerHTML = '<div class="fallback-title">Kết nối tư vấn viên</div>Quý khách có muốn được hỗ trợ trực tiếp từ nhân viên không?<br><button class="fallback-btn" onclick="doConnect()">Kết nối tư vấn viên</button>';
+  col.appendChild(fc);
+  scrollBottom();
+}
+
+function doConnect() {
+  handleSug('Kết nối tư vấn viên');
+}
+
+function showFlights() {
+  removeTyping();
+  const col = addRow('bot');
+  const bub = document.createElement('div');
+  bub.className = 'bubble bot';
+  bub.innerHTML = 'Các chuyến bay <strong>HAN → PQC</strong> ngày mai (09/04):';
+  col.appendChild(bub);
+  [['VN-183','06:00','08:00','1.250.000'],['VN-185','13:30','15:30','1.450.000'],['VN-187','17:00','19:05','1.350.000']].forEach(([code,dep,arr,price]) => {
+    const fc = document.createElement('div');
+    fc.className = 'flight-card';
+    fc.innerHTML = `<div class="fc-row"><span class="fc-code">${code}</span><span class="fc-status">Còn chỗ</span></div><div class="fc-row"><span style="font-size:12px;color:var(--color-text-secondary)">${dep} → ${arr}</span><span class="fc-price">${price} ₫</span></div>`;
+    col.appendChild(fc);
+  });
+  const sg = document.createElement('div');
+  sg.className = 'sugs';
+  sg.style.marginTop = '4px';
+  ['Đặt VN-183','Đặt VN-185','Đặt VN-187','Hỏi vấn đề khác'].forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sug'; b.textContent = s;
+    b.onclick = () => handleSug(s);
+    sg.appendChild(b);
+  });
+  col.appendChild(sg);
+  addFeedback(col);
+  scrollBottom();
+  busy = false;
+}
+
+function showFlightsSGN() {
+  removeTyping();
+  const col = addRow('bot');
+  const bub = document.createElement('div');
+  bub.className = 'bubble bot';
+  bub.innerHTML = 'Các chuyến bay khác <strong>HAN → SGN</strong> ngày 10/04:';
+  col.appendChild(bub);
+  [['VN-201','06:00','08:10','990.000'],['VN-203','09:00','11:10','1.350.000'],['VN-207','14:30','16:40','1.100.000']].forEach(([code,dep,arr,price]) => {
+    const fc = document.createElement('div');
+    fc.className = 'flight-card';
+    fc.innerHTML = `<div class="fc-row"><span class="fc-code">${code}</span><span class="fc-status">Còn chỗ</span></div><div class="fc-row"><span style="font-size:12px;color:var(--color-text-secondary)">${dep} → ${arr}</span><span class="fc-price">${price} ₫</span></div>`;
+    col.appendChild(fc);
+  });
+  const sg = document.createElement('div');
+  sg.className = 'sugs';
+  sg.style.marginTop = '4px';
+  ['Chọn VN-201','Chọn VN-203','Chọn VN-207','Hỏi vấn đề khác'].forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sug'; b.textContent = s;
+    b.onclick = () => handleSug(s);
+    sg.appendChild(b);
+  });
+  col.appendChild(sg);
+  addFeedback(col);
+  scrollBottom();
+  busy = false;
+}
+
+function showSingleFlight(code, dep, arr, price) {
+  removeTyping();
+  botMsg(`Thông tin chuyến bay ${code}:\nHành trình: HAN → PQC\nGiờ bay: ${dep} → ${arr}\nGiá vé từ: ${price} ₫\nTình trạng: Còn chỗ`, ['Đặt chuyến này', 'Xem chuyến khác', 'Hỏi vấn đề khác']);
+}
+
+function unknownFlow(text) {
+  removeTyping();
+  const col = addRow('bot');
+  const bub = document.createElement('div');
+  bub.className = 'bubble bot';
+  bub.textContent = 'NEO chưa có thông tin về vấn đề này ạ. Quý khách có muốn thử lựa chọn khác hoặc kết nối tư vấn viên không?';
+  col.appendChild(bub);
+  const sg = document.createElement('div');
+  sg.className = 'sugs';
+  ['Lịch bay Hà Nội đi Phú Quốc','Đặt vé HAN → SGN','Hành lý ký gửi','Thay đổi hành trình','Kết nối tư vấn viên'].forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sug'; b.textContent = s;
+    b.onclick = () => handleSug(s);
+    sg.appendChild(b);
+  });
+  col.appendChild(sg);
+  addFeedback(col);
+  scrollBottom();
+  busy = false;
+}
+
+function runFlow(text) {
+  if (busy) return;
+  const key = Object.keys(FLOWS).find(k => k.toLowerCase() === text.toLowerCase()) || text;
+  const steps = FLOWS[key];
+  if (!steps) { showTyping(); setTimeout(() => unknownFlow(text), 1000); busy = true; return; }
+  busy = true;
+  let t = 0;
+  steps.forEach(step => {
+    t += step.delay - (step.delay > 500 ? 400 : 0);
+    setTimeout(showTyping, t - 50 < 0 ? 0 : t - 50);
+    t += step.delay;
+    setTimeout(step.fn, t);
+  });
+}
+
+function handleSug(text) {
+  if (busy) return;
+  const chat = document.getElementById('chat');
+  const col = addRow('user');
+  const bub = document.createElement('div');
+  bub.className = 'bubble user';
+  bub.textContent = text;
+  col.appendChild(bub);
+  scrollBottom();
+  runFlow(text);
+}
+
+function sendMsg() {
+  const inp = document.getElementById('userInput');
+  const val = inp.value.trim();
+  if (!val || busy) return;
+  inp.value = '';
+  inp.style.height = 'auto';
+  handleSug(val);
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function resetChat() {
+  if (busy) return;
+  document.getElementById('chat').innerHTML = '';
+  const col = addRow('bot');
+  const bub = document.createElement('div');
+  bub.className = 'bubble bot';
+  bub.textContent = WELCOME.text;
+  col.appendChild(bub);
+  const sg = document.createElement('div');
+  sg.className = 'sugs';
+  WELCOME.sugs.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sug'; b.textContent = s;
+    b.onclick = () => handleSug(s);
+    sg.appendChild(b);
+  });
+  col.appendChild(sg);
+  scrollBottom();
+}
+
+resetChat();
+</script>
